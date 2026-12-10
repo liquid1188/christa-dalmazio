@@ -26,7 +26,9 @@
       "image_side": "left",
       "offers": [],
       "cta_label": "",
-      "cta_link": ""
+      "cta_link": "",
+      "initial": true,
+      "staff": true
     },
     {
       "type": "quote_card",

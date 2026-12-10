@@ -250,6 +250,16 @@ collections:
           - left
           - right
           default: right
+        - name: initial
+          label: Decorated C at the start (only when the text begins with the letter C)
+          widget: boolean
+          default: false
+          required: false
+        - name: staff
+          label: Staff of chant notes under this section
+          widget: boolean
+          default: false
+          required: false
         - name: offers
           label: Offer cards (optional)
           label_singular: Offer

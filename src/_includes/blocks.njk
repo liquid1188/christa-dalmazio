@@ -45,7 +45,7 @@
   </div>
 </div></section>
 {%- elif b.type == "text_photo" %}
-<section class="paper sec"><div class="wrap">
+<section class="paper sec{% if b.initial %} dc{% endif %}"><div class="wrap">
   <div class="two">
     {%- if b.image_side == "left" %}
     <figure class="portrait-card reveal" style="margin:0"><img src="{{ b.image | replace("XNONEX", "XNONEX") }}" alt="{{ b.alt }}"  loading="lazy" /></figure>
@@ -69,6 +69,7 @@
     <figure class="portrait-card reveal" style="margin:0"><img src="{{ b.image | replace("XNONEX", "XNONEX") }}" alt="{{ b.alt }}"  loading="lazy" /></figure>
     {%- endif %}
   </div>
+  {%- if b.staff %}{% include "ave-divider.njk" %}{% endif %}
 </div></section>
 {%- elif b.type == "text_appointments" %}
 <section class="paper sec"><div class="wrap">
