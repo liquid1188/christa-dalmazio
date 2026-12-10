@@ -307,62 +307,178 @@ nav.links a.active{color:var(--parchment)}
 @media(max-width:1100px){.photo-grid{grid-template-columns:1fr 1fr}.photo-card.wide{grid-template-columns:1fr}}
 @media(max-width:900px){.kit-grid,.kit-quotes{grid-template-columns:1fr}}
 @media(max-width:560px){.photo-grid{grid-template-columns:1fr}}
-.contact.paper,.offers.paper{background:var(--paper);background-image:radial-gradient(900px 500px at 50% 0%,rgba(255,255,255,.45),transparent 60%)}.hear.paper h2,.contact.paper h2,#watch.paper h3,.faq-sec.paper h2{color:var(--paper-ink)}.hear.paper .hear-txt p,.hear.paper .muted{color:var(--paper-muted)}.hear.paper a{color:var(--gilt-deep)}.faq-sec.paper .faq summary{color:var(--paper-ink)}.faq-sec.paper .faq p,.faq-sec.paper .ens-intro{color:var(--paper-muted)}.faq-sec.paper .faq details{border-color:rgba(154,120,54,.3)}.faq-sec.paper .faq summary::after,.faq-sec.paper .faq p a{color:var(--gilt-deep)}#watch.paper .vcard .vt{color:var(--paper-ink)}#watch.paper .vcard .vc,#watch.paper .film-meta p{color:var(--paper-muted)}#watch.paper .film-meta .tag{color:var(--gilt-deep)}#watch.paper .vframe{border-color:rgba(154,120,54,.35);box-shadow:0 18px 40px -24px rgba(60,30,20,.5)}.paper .lbl,.paper .hear-txt .lbl{color:var(--gilt-deep)}.hear.paper{padding:84px 0}.hear.paper .hear-frame{box-shadow:0 30px 60px -30px rgba(60,30,20,.5)}.contact.paper{border-top:0}.contact.paper p{color:var(--paper-muted)}.contact.paper h2 em{color:var(--gilt-deep)}.paper + .mailing,.paper + section{border-top-color:var(--rule-d)}</style></head><body>
+.contact.paper,.offers.paper{background:var(--paper);background-image:radial-gradient(900px 500px at 50% 0%,rgba(255,255,255,.45),transparent 60%)}.hear.paper h2,.contact.paper h2,#watch.paper h3,.faq-sec.paper h2{color:var(--paper-ink)}.hear.paper .hear-txt p,.hear.paper .muted{color:var(--paper-muted)}.hear.paper a{color:var(--gilt-deep)}.faq-sec.paper .faq summary{color:var(--paper-ink)}.faq-sec.paper .faq p,.faq-sec.paper .ens-intro{color:var(--paper-muted)}.faq-sec.paper .faq details{border-color:rgba(154,120,54,.3)}.faq-sec.paper .faq summary::after,.faq-sec.paper .faq p a{color:var(--gilt-deep)}#watch.paper .vcard .vt{color:var(--paper-ink)}#watch.paper .vcard .vc,#watch.paper .film-meta p{color:var(--paper-muted)}#watch.paper .film-meta .tag{color:var(--gilt-deep)}#watch.paper .vframe{border-color:rgba(154,120,54,.35);box-shadow:0 18px 40px -24px rgba(60,30,20,.5)}.paper .lbl,.paper .hear-txt .lbl{color:var(--gilt-deep)}.hear.paper{padding:84px 0}.hear.paper .hear-frame{box-shadow:0 30px 60px -30px rgba(60,30,20,.5)}.contact.paper{border-top:0}.contact.paper p{color:var(--paper-muted)}.contact.paper h2 em{color:var(--gilt-deep)}.paper + .mailing,.paper + section{border-top-color:var(--rule-d)}
+/* ---- press kit as a printed concert program ---- */
+.prog-wrap{padding:148px 20px 92px;background:var(--ink)}
+.prog{position:relative;max-width:880px;margin:0 auto;padding:86px 92px 64px;background:var(--paper);background-image:radial-gradient(900px 560px at 50% 0%,rgba(255,255,255,.5),transparent 62%);color:var(--paper-ink);box-shadow:0 44px 90px -44px rgba(0,0,0,.85);font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}
+.prog::before,.prog::after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(154,120,54,.6)}
+.prog::before{inset:16px}
+.prog::after{inset:22px;border-color:rgba(154,120,54,.3)}
+.prog-cover{text-align:center}
+.prog-crest{display:block;width:148px;height:auto;margin:0 auto 30px}
+.prog-kick{font-style:italic;font-size:1.3rem;color:#7a5c22;margin:0 0 6px}
+.prog-name{font-size:clamp(2.7rem,7vw,4.3rem);font-weight:400;letter-spacing:.005em;color:var(--paper-ink);line-height:1.04}
+.prog-roles{font-family:'Mulish',sans-serif;font-weight:600;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#7a5c22;margin:18px 0 0}
+.prog-orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:30px auto}
+.prog-orn span{width:92px;height:0;border-top:1px solid rgba(154,120,54,.7)}
+.prog-orn i{width:0;height:0;border:3.5px solid var(--gilt-deep);transform:rotate(45deg)}
+.prog-plate{margin:0 auto 30px;width:min(330px,74%);padding:8px;border:1px solid rgba(154,120,54,.6);background:#fbf7ee}
+.prog-plate img{display:block;width:100%;height:auto}
+.prog-intro{text-wrap:balance;font-size:1.26rem;line-height:1.5;max-width:33em;margin:0 auto;color:#4a2c33}
+.prog-actions{margin:28px 0 0}
+.prog-sec{margin-top:66px}
+.prog-h{display:flex;align-items:center;gap:20px;font-style:italic;font-size:1.7rem;font-weight:400;color:var(--paper-ink);margin:0 0 26px}
+.prog-h::before,.prog-h::after{content:"";flex:1;height:0;border-top:1px solid rgba(154,120,54,.55)}
+.prog-credit{text-wrap:balance;text-align:center;font-style:italic;font-size:1.72rem;margin:0 0 10px;color:var(--paper-ink)}
+.prog-note{text-wrap:balance;text-align:center;font-size:1.08rem;line-height:1.5;color:var(--paper-muted);margin:0 auto;max-width:36em}
+.prog-list{margin:0 auto;max-width:640px}
+.prog-list div{display:flex;align-items:baseline;gap:12px;padding:7px 0;font-size:1.22rem;line-height:1.3}
+.prog-list dt{flex:none;max-width:56%}
+.prog-list div::after{content:"";order:1;flex:1;min-width:24px;border-bottom:1.5px dotted rgba(122,92,34,.75);transform:translateY(-.28em)}
+.prog-list dd{order:2;margin:0;text-align:right;font-style:italic;max-width:52%}
+.prog-bio + .prog-bio{margin-top:40px}
+.prog-bio-h{display:flex;align-items:baseline;gap:16px;margin-bottom:14px;border-bottom:1px solid rgba(154,120,54,.35);padding-bottom:10px}
+.prog-bio-h h3{font-size:1.5rem;font-weight:500}
+.prog-words{font-family:'Mulish',sans-serif;font-size:.8rem;color:var(--paper-muted);flex:1}
+.prog .copy{flex:none;background:none;border:1px solid rgba(122,92,34,.6);color:#6b4f1c;font-family:'Mulish',sans-serif;font-weight:600;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;padding:8px 13px;cursor:pointer}
+.prog .copy:hover{background:rgba(154,120,54,.1)}
+.prog .copy:focus-visible,.prog a:focus-visible{outline:2px solid var(--paper-ink);outline-offset:2px}
+.prog-text p{font-size:1.24rem;line-height:1.5;margin:0 0 .9em;color:#33191f}
+.prog-text p:last-child{margin-bottom:0}
+.prog-cols{column-count:2;column-gap:44px}
+.prog-cols p{orphans:2;widows:2}
+.prog-plates{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px;margin-top:28px;align-items:end}
+.prog-plates figure{margin:0}
+.prog-plates img{display:block;width:100%;height:auto;padding:7px;border:1px solid rgba(154,120,54,.55);background:#fbf7ee}
+.prog-plates figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:11px;font-size:1.12rem}
+.prog-plates figcaption b{font-weight:500;font-style:italic}
+.prog-plates figcaption span{font-family:'Mulish',sans-serif;font-size:.76rem;color:var(--paper-muted)}
+.prog-plates .dl{margin-left:auto;font-family:'Mulish',sans-serif;font-weight:600;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#6b4f1c;border-bottom:1px solid rgba(122,92,34,.5);padding-bottom:1px}
+.prog-quotes{display:grid;gap:34px;max-width:620px;margin:0 auto;text-align:center}
+.prog-quotes blockquote{margin:0}
+.prog-quotes p{text-wrap:balance;font-style:italic;font-size:1.5rem;line-height:1.32;margin:0 0 12px;color:var(--paper-ink)}
+.prog-quotes cite{font-style:normal;font-family:'Mulish',sans-serif;font-size:.8rem;line-height:1.55;color:var(--paper-muted)}
+.prog-quotes cite b{display:block;font-weight:600;color:#6b4f1c;letter-spacing:.02em}
+.prog-quotes cite span{display:block;white-space:pre-line;text-wrap:balance}
+.prog-end{text-align:center;margin-top:62px}
+.prog-end img{display:block;margin:0 auto 12px;width:40px;height:40px}
+.prog-end p{font-family:'Mulish',sans-serif;font-size:.74rem;letter-spacing:.2em;color:var(--paper-muted);margin:0}
+@media(max-width:760px){
+  .prog-wrap{padding:112px 12px 60px}
+  .prog{padding:62px 30px 48px}
+  .prog::before{inset:9px}.prog::after{inset:14px}
+  .prog-cols{column-count:1}
+  .prog-list div{flex-direction:column;gap:0;padding:9px 0;border-bottom:1px dotted rgba(122,92,34,.5)}
+  .prog-list div::after{display:none}
+  .prog-list dt,.prog-list dd{max-width:none}
+  .prog-list dd{text-align:left}
+  .prog-bio-h{flex-wrap:wrap}
+  .prog-words{flex-basis:100%;order:3}
+  .prog-bio-h h3{flex:1}
+  .prog-plates{grid-template-columns:1fr;gap:30px}
+  .prog-h{font-size:1.5rem;gap:14px}
+  .prog-sec{margin-top:54px}
+}
+@media print{
+  @page{margin:15mm 16mm}
+  html,body{background:#fff!important}
+  header.nav,footer,.contact,.mailing,.inq-overlay,.prog-actions,.prog .copy,.prog .dl{display:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .prog-wrap{padding:0;background:none}
+  .prog{max-width:none;margin:0;padding:0;background:none;box-shadow:none}
+  .prog::before,.prog::after{display:none}
+  .prog-cover{break-after:page;min-height:244mm;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;border:1px solid #9a7836;outline:1px solid rgba(154,120,54,.45);outline-offset:-7px;padding:16mm 14mm}
+  .prog-plate{width:78mm}
+  .prog-sec{margin-top:11mm;break-inside:avoid}
+  .prog-sec:has(.prog-bio){break-inside:auto}
+  .prog-h{break-after:avoid}
+  .prog-list div::after{border-bottom:1px dotted #9a7836}
+  .prog-sec:first-of-type{margin-top:0}
+  .prog-bio,.prog-plates figure,.prog-quotes blockquote{break-inside:avoid}
+  .prog-plates{grid-template-columns:repeat(4,1fr);gap:6mm;align-items:end}
+  .prog-plates figcaption span{display:none}
+  .prog-plates figcaption{font-size:.95rem}
+  .prog-text p{font-size:12.5pt}
+  .prog-end{margin-top:10mm;break-inside:avoid;break-before:avoid}
+  .prog-end p::after{content:"/press-kit"}
+  a{color:inherit;text-decoration:none}
+}
+</style></head><body>
 {% endraw %}
 
 {% include "nav.njk" %}
 {% raw %}
-<section class="pagehead pagehead-split"><div class="wrap reveal">
-  <div class="ph-grid">
-    <div class="ph-text">
-      <div class="kick">Press kit</div><h1>For presenters and&nbsp;press.</h1>
-      <p>Biographies at two lengths, approved photographs, and a credit line, ready for programs, bulletins, and announcements. For anything else, write to Christa directly.</p>
-    </div>
-    <div class="ph-photo">
-      <img src="/assets/img/gal-gown.jpg" alt="Christa Dalmazio" width="1000" height="997" />
-    </div>
-  </div>
-</div></section>
+<main class="prog-wrap"><article class="prog">
 
-<section class="kit"><div class="wrap">
-  <div class="movement reveal"><span class="lbl">Credit line</span><span class="rule"></span></div>
-  <p class="credit-line reveal">Christa Dalmazio, soprano and conductor</p>
-  <p class="kit-note reveal">Doctor of Musical Arts, Manhattan School of Music.<br>Use the full form on first mention; &ldquo;Dr. Christa Dalmazio&rdquo; is also correct.</p>
+  <header class="prog-cover">
+    <img class="prog-crest" src="/assets/img/rose-organ-crest.svg" alt="" aria-hidden="true" width="490" height="296" />
+    <p class="prog-kick">Press kit</p>
+    <h1 class="prog-name">Christa Dalmazio</h1>
+    <p class="prog-roles">Soprano and Conductor</p>
+    <div class="prog-orn" aria-hidden="true"><span></span><i></i><span></span></div>
+    <figure class="prog-plate"><img src="/assets/img/gal-gown.jpg" alt="Christa Dalmazio in a concert gown" width="1000" height="997" /></figure>
+    <p class="prog-intro">For presenters and press. Biographies at two lengths, approved photographs, and a credit line, ready for programs, bulletins, and announcements.</p>
+    <p class="prog-actions"><button type="button" class="btn btn-gilt" id="progPrint">Save as PDF</button></p>
+  </header>
 
-  <div class="movement reveal" style="margin-top:54px"><span class="lbl">Biography</span><span class="rule"></span></div>
-  <div class="kit-grid">
-    <div class="bio-card reveal">
-      <button class="copy" type="button" data-copy="bio-short">Copy</button>
-      <h3>Short</h3><div class="words">About 60 words, for programs</div>
-      <div id="bio-short"><p>Christa Dalmazio is a soprano and conductor whose work centers on the music of the Mass. Trained at the Manhattan School of Music, where she earned her Doctor of Musical Arts under Catherine Malfitano, she has sung as a soloist at Carnegie Hall and Avery Fisher Hall and directs sacred music for parishes and the Higher Word Orchestra. She also plays harp, organ, piano, and strings.</p></div>
+  <section class="prog-sec">
+    <h2 class="prog-h"><span>Credit line</span></h2>
+    <p class="prog-credit">Christa Dalmazio, soprano and conductor</p>
+    <p class="prog-note">Doctor of Musical Arts, Manhattan School of Music.<br>Use the full form on first mention; &ldquo;Dr. Christa Dalmazio&rdquo; is also correct.</p>
+  </section>
+
+  <section class="prog-sec">
+    <h2 class="prog-h"><span>At a glance</span></h2>
+    <dl class="prog-list">
+      <div><dt>Voice</dt><dd>Soprano</dd></div>
+      <div><dt>Doctor of Musical Arts</dt><dd>Manhattan School of Music</dd></div>
+      <div><dt>Teacher</dt><dd>Catherine Malfitano</dd></div>
+      <div><dt>Metropolitan Opera Laffont Competition</dt><dd>Encouragement Award, three years</dd></div>
+      <div><dt>National YoungArts Foundation</dt><dd>Merit Award in Classical Voice</dd></div>
+      <div><dt>Soloist</dt><dd>Carnegie Hall, Avery Fisher Hall</dd></div>
+      <div><dt>Music director</dt><dd>Higher Word Orchestra</dd></div>
+      <div><dt>Instruments</dt><dd>Harp, organ, piano, viola, violin, cello</dd></div>
+    </dl>
+  </section>
+
+  <section class="prog-sec">
+    <h2 class="prog-h"><span>Biography</span></h2>
+    <div class="prog-bio">
+      <div class="prog-bio-h"><h3>Short</h3><span class="prog-words">About 60 words, for programs</span><button class="copy" type="button" data-copy="bio-short">Copy</button></div>
+      <div id="bio-short" class="prog-text"><p>Christa Dalmazio is a soprano and conductor whose work centers on the music of the Mass. Trained at the Manhattan School of Music, where she earned her Doctor of Musical Arts under Catherine Malfitano, she has sung as a soloist at Carnegie Hall and Avery Fisher Hall and directs sacred music for parishes and the Higher Word Orchestra. She also plays harp, organ, piano, and strings.</p></div>
     </div>
-    <div class="bio-card reveal">
-      <button class="copy" type="button" data-copy="bio-long">Copy</button>
-      <h3>Long</h3><div class="words">About 200 words, for press and bulletins</div>
-      <div id="bio-long">
+    <div class="prog-bio">
+      <div class="prog-bio-h"><h3>Long</h3><span class="prog-words">About 200 words, for press and bulletins</span><button class="copy" type="button" data-copy="bio-long">Copy</button></div>
+      <div id="bio-long" class="prog-text prog-cols">
         <p>Christa Marie Dalmazio is a soprano and conductor from Colts Neck, New Jersey. She trained at the Manhattan School of Music, earning bachelor&rsquo;s and master&rsquo;s degrees in vocal performance and a Doctor of Musical Arts, studying throughout with the soprano Catherine Malfitano. Her dissertation, <em>The Aesthetic of Beauty in Eucharistic Repertoire</em>, examines the sacred solo music most fitting for the Mass.</p>
         <p>The Metropolitan Opera&rsquo;s Laffont Competition named her an Encouragement Award winner three years running, and the National YoungArts Foundation gave her a Merit Award in Classical Voice. She has sung as a soloist at Carnegie Hall and Avery Fisher Hall and in churches on both sides of the Atlantic, and she toured France and Canada as a soloist with the Concordia Youth Chorale.</p>
         <p>Sacred music is her vocation. As music director of the Higher Word Orchestra and director of music for parishes and schools across New Jersey, she has helped build a choir and orchestra of sixty that fills churches in New York City. She plays the harp, organ, piano, viola, violin, and cello, provides music for weddings and funerals, and teaches privately. Her work follows the Church&rsquo;s <em>via pulchritudinis</em>, the way of beauty.</p>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="movement reveal" style="margin-top:54px"><span class="lbl">Photographs</span><span class="rule"></span></div>
-  <p class="kit-note reveal">Approved for editorial and program use. Web resolution; for print, request originals.</p>
-  <div class="photo-grid" style="margin-top:22px">
-    <div class="photo-card reveal"><div class="ph"><img src="/assets/img/hero.jpg" alt="Christa Dalmazio, portrait" loading="lazy" /></div><div class="pb"><h4>Portrait</h4><p class="meta">1000 &times; 1294, JPEG</p><a class="dl" href="/assets/img/hero.jpg" download="christa-dalmazio-portrait.jpg">Download &rarr;</a></div></div>
-    <div class="photo-card reveal"><div class="ph"><img src="/assets/img/about.jpg" alt="Christa Dalmazio" loading="lazy" /></div><div class="pb"><h4>Portrait, alternate</h4><p class="meta">900 &times; 1326, JPEG</p><a class="dl" href="/assets/img/about.jpg" download="christa-dalmazio-portrait-2.jpg">Download &rarr;</a></div></div>
-    <div class="photo-card reveal"><div class="ph"><img src="/assets/img/gal-gown.jpg" alt="Christa Dalmazio in concert gown" loading="lazy" /></div><div class="pb"><h4>In concert gown</h4><p class="meta">1000 &times; 997, JPEG</p><a class="dl" href="/assets/img/gal-gown.jpg" download="christa-dalmazio-gown.jpg">Download &rarr;</a></div></div>
-    <div class="photo-card wide reveal"><div class="ph"><img src="/assets/img/g-harp-outdoor.jpg" alt="Christa Dalmazio singing at the harp" loading="lazy" /></div><div class="pb"><h4>At the harp</h4><p class="meta">1700 &times; 1260, JPEG</p><a class="dl" href="/assets/img/g-harp-outdoor.jpg" download="christa-dalmazio-harp.jpg">Download &rarr;</a></div></div>
-  </div>
+  <section class="prog-sec">
+    <h2 class="prog-h"><span>Photographs</span></h2>
+    <p class="prog-note">Approved for editorial and program use. Web resolution; for print, request originals.</p>
+    <div class="prog-plates">
+      <figure><img src="/assets/img/hero.jpg" alt="Christa Dalmazio, portrait" width="1000" height="1294" loading="lazy" /><figcaption><b>Portrait</b><span>1000 &times; 1294, JPEG</span><a class="dl" href="/assets/img/hero.jpg" download="christa-dalmazio-portrait.jpg">Download</a></figcaption></figure>
+      <figure><img src="/assets/img/about.jpg" alt="Christa Dalmazio" width="900" height="1326" loading="lazy" /><figcaption><b>Portrait, alternate</b><span>900 &times; 1326, JPEG</span><a class="dl" href="/assets/img/about.jpg" download="christa-dalmazio-portrait-2.jpg">Download</a></figcaption></figure>
+      <figure><img src="/assets/img/gal-gown.jpg" alt="Christa Dalmazio in concert gown" width="1000" height="997" loading="lazy" /><figcaption><b>In concert gown</b><span>1000 &times; 997, JPEG</span><a class="dl" href="/assets/img/gal-gown.jpg" download="christa-dalmazio-gown.jpg">Download</a></figcaption></figure>
+      <figure><img src="/assets/img/g-harp-outdoor.jpg" alt="Christa Dalmazio singing at the harp" width="1700" height="1260" loading="lazy" /><figcaption><b>At the harp</b><span>1700 &times; 1260, JPEG</span><a class="dl" href="/assets/img/g-harp-outdoor.jpg" download="christa-dalmazio-harp.jpg">Download</a></figcaption></figure>
+    </div>
+  </section>
 
-  <div class="movement reveal" style="margin-top:54px"><span class="lbl">In their words</span><span class="rule"></span></div>
-  <div class="kit-quotes">
+  <section class="prog-sec">
+    <h2 class="prog-h"><span>In their words</span></h2>
+    <div class="prog-quotes">
 {% endraw %}{% for e in endorsements.items | batch(3) | first %}
-    <div class="kq reveal"><p>{{ e.featured_quote if e.featured_quote else (e.quote | firstSentences) }}</p><cite><b>{{ e.name }}</b>{{ e.role }}</cite></div>
+      <blockquote><p>{{ e.featured_quote if e.featured_quote else (e.quote | firstSentences) }}</p><cite><b>{{ e.name }}</b><span>{{ e.role }}</span></cite></blockquote>
 {% endfor %}{% raw %}
-  </div>
-</div></section>
+    </div>
+  </section>
+
+  <div class="prog-end"><img src="/assets/img/rose-mark.svg" alt="" aria-hidden="true" width="40" height="40" /><p>christadalmazio.com</p></div>
+</article></main>
 
 <section id="contact" class="contact paper"><div class="wrap"><div class="inner">
   <h2 class="reveal">Booking and <em>press.</em></h2>
@@ -383,6 +499,7 @@ t.addEventListener('click',()=>l.classList.toggle('open'));
 l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>l.classList.remove('open')));
 const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+var pp=document.getElementById('progPrint');if(pp)pp.addEventListener('click',function(){window.print()});
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.copy);navigator.clipboard.writeText(el.innerText.trim()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)})}));
 </script>
 </body></html>{% endraw %}
