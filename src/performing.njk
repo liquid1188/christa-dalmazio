@@ -327,18 +327,38 @@ body{background:#100608}
 .pagehead-split::before{content:"";position:absolute;inset:0;pointer-events:none;background:
   radial-gradient(46% 100% at 68% -8%,rgba(236,220,176,.24),rgba(200,168,102,.07) 46%,transparent 72%),
   radial-gradient(58% 30% at 56% 100%,rgba(200,168,102,.16),transparent 72%)}
-/* stage curtains, drawn back on both sides */
-.pagehead-split::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
-  background:
-   url(/assets/img/curtain-left.svg) left top / clamp(34px,10.6vw,164px) 100% no-repeat,
-   url(/assets/img/curtain-right.svg) right top / clamp(34px,10.6vw,164px) 100% no-repeat;
-  filter:drop-shadow(0 0 26px rgba(0,0,0,.85))}
+/* stage curtains: closed when the page opens, then they part once and rest as
+   slim edges. Cloth gathers (scaleX) while its gold hem travels with the edge. */
+.stage-curtain{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;--k:.06;--open:2.7s;--hold:.75s;--ease:cubic-bezier(.66,0,.16,1)}
+.sc-cloth,.sc-hem{position:absolute;top:0;bottom:0;width:calc(50% + 1px);backface-visibility:hidden}
+.sc-cloth{will-change:transform;transform:scaleX(var(--k))}
+.sc-l{left:0;transform-origin:0 50%;background:linear-gradient(180deg,rgba(6,2,3,.7) 0,rgba(6,2,3,.24) 10%,rgba(6,2,3,0) 26%,rgba(6,2,3,0) 60%,rgba(13,5,6,.5) 84%,#0d0506 100%),linear-gradient(90deg,#210810 0.00%,#3a0f18 2.12%,#4e141f 5.88%,#531521 7.29%,#45111c 8.98%,#330c16 10.74%,#130408 13.42%,#210810 14.13%,#3b0f19 15.98%,#4f1420 18.21%,#541522 19.44%,#45111d 20.92%,#330c16 23.49%,#130408 25.83%,#210810 26.45%,#3f101a 28.97%,#571623 31.75%,#5d1725 33.43%,#4a121e 35.44%,#330c16 39.21%,#130408 42.40%,#210810 43.23%,#3d0f19 45.01%,#531521 46.93%,#591623 48.11%,#48121d 49.52%,#330c16 52.21%,#130408 54.45%,#210810 55.04%,#3e101a 57.11%,#541522 59.55%,#5a1624 60.93%,#48121e 62.59%,#330c16 65.52%,#130408 68.14%,#210810 68.83%,#3b0f19 70.68%,#4f1420 72.91%,#541522 74.14%,#45111d 75.62%,#330c16 78.18%,#130408 80.52%,#210810 81.13%,#3c0f19 83.07%,#511421 85.39%,#561523 86.69%,#46111d 88.24%,#330c16 90.97%,#130408 93.43%,#210810 94.07%,#3f101a 97.04%,#571623 100.00%)}
+.sc-r{right:0;transform-origin:100% 50%;background:linear-gradient(180deg,rgba(6,2,3,.7) 0,rgba(6,2,3,.24) 10%,rgba(6,2,3,0) 26%,rgba(6,2,3,0) 60%,rgba(13,5,6,.5) 84%,#0d0506 100%),linear-gradient(90deg,#571623 0.00%,#3f101a 2.96%,#210810 5.93%,#130408 6.57%,#330c16 9.03%,#46111d 11.76%,#561523 13.31%,#511421 14.61%,#3c0f19 16.93%,#210810 18.87%,#130408 19.48%,#330c16 21.82%,#45111d 24.38%,#541522 25.86%,#4f1420 27.09%,#3b0f19 29.32%,#210810 31.17%,#130408 31.86%,#330c16 34.48%,#48121e 37.41%,#5a1624 39.07%,#541522 40.45%,#3e101a 42.89%,#210810 44.96%,#130408 45.55%,#330c16 47.79%,#48121d 50.48%,#591623 51.89%,#531521 53.07%,#3d0f19 54.99%,#210810 56.77%,#130408 57.60%,#330c16 60.79%,#4a121e 64.56%,#5d1725 66.57%,#571623 68.25%,#3f101a 71.03%,#210810 73.55%,#130408 74.17%,#330c16 76.51%,#45111d 79.08%,#541522 80.56%,#4f1420 81.79%,#3b0f19 84.02%,#210810 85.87%,#130408 86.58%,#330c16 89.26%,#45111c 91.02%,#531521 92.71%,#4e141f 94.12%,#3a0f18 97.88%,#210810 100.00%)}
+.sc-hl{left:0;transform:translateX(calc(-100% * (1 - var(--k))));background:linear-gradient(270deg,rgba(10,3,4,.42) 0,rgba(10,3,4,.2) 4vw,rgba(10,3,4,0) 9vw)}
+.sc-hr{right:0;transform:translateX(calc(100% * (1 - var(--k))));background:linear-gradient(90deg,rgba(10,3,4,.42) 0,rgba(10,3,4,.2) 4vw,rgba(10,3,4,0) 9vw)}
+.sc-hem::after{content:"";position:absolute;top:0;bottom:0;width:1.5px;background:linear-gradient(180deg,rgba(200,168,102,.25) 0,rgba(226,200,140,.8) 22%,rgba(226,200,140,.8) 60%,rgba(200,168,102,0) 96%)}
+.sc-hl::after{right:0}.sc-hr::after{left:0}
+.sc-hem::before{content:"";position:absolute;top:0;bottom:0;width:44px}
+.sc-hl::before{left:100%;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0))}
+.sc-hr::before{right:100%;background:linear-gradient(270deg,rgba(0,0,0,.5),rgba(0,0,0,0))}
+.sc-light{position:absolute;inset:0;background:#0a0304;opacity:0}
+@keyframes sc-part-l{from{transform:scaleX(1)}}
+@keyframes sc-part-r{from{transform:scaleX(1)}}
+@keyframes sc-hem{from{transform:translateX(0)}}
+@keyframes sc-lights{from{opacity:.72}}
+.sc-l{animation:sc-part-l var(--open) var(--ease) var(--hold) both}
+.sc-r{animation:sc-part-r var(--open) var(--ease) var(--hold) both}
+.sc-hem{animation:sc-hem var(--open) var(--ease) var(--hold) both}
+.sc-light{animation:sc-lights calc(var(--open) * .9) cubic-bezier(.4,0,.2,1) calc(var(--hold) + .5s) both}
+.curtain-wait .stage-curtain i{animation-play-state:paused}
+.curtain-seen .stage-curtain i{animation:none}
+@media (prefers-reduced-motion:reduce){.stage-curtain i{animation:none}}
 .pagehead-split .wrap{position:relative}
 .pagehead-split .ph-photo{position:relative;z-index:1}
 .pagehead-split .ph-grid{grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:0;align-items:end}
 .pagehead-split .ph-text{position:relative;z-index:3;margin-right:-30%;padding-bottom:78px}
 /* keep the words clear of the left curtain at every width */
-.pagehead-split .ph-text{padding-left:max(0px,calc(min(10.6vw,164px) + 16px - max(34px,(100vw - 1112px) / 2)))}
+.pagehead-split .ph-text{padding-left:max(0px,calc(3vw + 20px - max(34px,(100vw - 1112px) / 2)))}
 .pagehead-split h1{font-size:clamp(3.3rem,8.4vw,7.6rem);line-height:.9;letter-spacing:-.022em;font-weight:300;text-shadow:0 4px 34px rgba(0,0,0,.75)}
 .pagehead-split .ph-text p{max-width:33ch;margin-top:28px;color:#d9c7cc;text-shadow:0 1px 14px rgba(0,0,0,.8)}
 .pagehead-split .ph-photo{margin:0 0 0 auto;max-width:600px;border:0;outline:0;box-shadow:none}
@@ -372,13 +392,13 @@ body{background:#100608}
 }
 @media(max-width:640px){
   .pagehead-split .ph-photo{max-width:none;margin:0 -22px}
-  .pagehead-split .ph-text{padding-left:16px;padding-right:16px}
-  .pagehead-split::after{background-size:34px 100%,34px 100%}
+  .pagehead-split .ph-text{padding-left:8px;padding-right:8px}
+  .stage-curtain{--k:.085}
 }
-</style></head><body>
+</style><script>try{(function(){var d=document.documentElement,n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},seen=sessionStorage.getItem('cdCurtain');if(seen&&n.type!=='reload'){d.className+=' curtain-seen';return}sessionStorage.setItem('cdCurtain','1');d.className+=' curtain-wait';var go=function(){d.className=d.className.replace(' curtain-wait','')};window.addEventListener('load',go);setTimeout(go,2500)})()}catch(e){}</script></head><body>
 {% endraw %}
 {% include "nav.njk" %}
-{% set pg = pages.performing %}
+{% set pg = pages.performing %}{% set head_extra = "stage-curtain.njk" %}
 {% include "blocks.njk" %}
 {% raw %}
 <section id="contact" class="contact"><div class="wrap"><div class="inner">
