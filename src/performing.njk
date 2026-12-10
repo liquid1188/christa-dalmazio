@@ -327,16 +327,18 @@ body{background:#100608}
 .pagehead-split::before{content:"";position:absolute;inset:0;pointer-events:none;background:
   radial-gradient(46% 100% at 68% -8%,rgba(236,220,176,.24),rgba(200,168,102,.07) 46%,transparent 72%),
   radial-gradient(58% 30% at 56% 100%,rgba(200,168,102,.16),transparent 72%)}
-/* a suggestion of curtain at the two edges */
-.pagehead-split::after{content:"";position:absolute;inset:0;pointer-events:none;
+/* stage curtains, drawn back on both sides */
+.pagehead-split::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
   background:
-   repeating-linear-gradient(90deg,rgba(0,0,0,.34) 0 3px,rgba(0,0,0,0) 3px 30px,rgba(255,255,255,.035) 30px 36px,rgba(0,0,0,0) 36px 62px),
-   linear-gradient(90deg,#4a1220,#2a0a12);
-  -webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.85) 5%,transparent 15%,transparent 85%,rgba(0,0,0,.85) 95%,#000);
-          mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.85) 5%,transparent 15%,transparent 85%,rgba(0,0,0,.85) 95%,#000)}
-.pagehead-split .wrap{position:relative;z-index:2}
+   url(/assets/img/curtain-left.svg) left top / clamp(34px,10.6vw,164px) 100% no-repeat,
+   url(/assets/img/curtain-right.svg) right top / clamp(34px,10.6vw,164px) 100% no-repeat;
+  filter:drop-shadow(0 0 26px rgba(0,0,0,.85))}
+.pagehead-split .wrap{position:relative}
+.pagehead-split .ph-photo{position:relative;z-index:1}
 .pagehead-split .ph-grid{grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:0;align-items:end}
 .pagehead-split .ph-text{position:relative;z-index:3;margin-right:-30%;padding-bottom:78px}
+/* keep the words clear of the left curtain at every width */
+.pagehead-split .ph-text{padding-left:max(0px,calc(min(10.6vw,164px) + 16px - max(34px,(100vw - 1112px) / 2)))}
 .pagehead-split h1{font-size:clamp(3.3rem,8.4vw,7.6rem);line-height:.9;letter-spacing:-.022em;font-weight:300;text-shadow:0 4px 34px rgba(0,0,0,.75)}
 .pagehead-split .ph-text p{max-width:33ch;margin-top:28px;color:#d9c7cc;text-shadow:0 1px 14px rgba(0,0,0,.8)}
 .pagehead-split .ph-photo{margin:0 0 0 auto;max-width:600px;border:0;outline:0;box-shadow:none}
@@ -367,10 +369,11 @@ body{background:#100608}
   .pagehead-split .ph-photo{order:-1;max-width:600px;margin:0 auto}
   .pagehead-split .ph-photo::after{background:linear-gradient(0deg,#0d0506 0,rgba(13,5,6,0) 40%),linear-gradient(180deg,rgba(13,5,6,.5) 0,rgba(13,5,6,0) 24%)}
   .pagehead-split .cap-inline{display:none}
-  .pagehead-split::after{-webkit-mask-image:linear-gradient(90deg,#000 0,transparent 9%,transparent 91%,#000);mask-image:linear-gradient(90deg,#000 0,transparent 9%,transparent 91%,#000)}
 }
 @media(max-width:640px){
   .pagehead-split .ph-photo{max-width:none;margin:0 -22px}
+  .pagehead-split .ph-text{padding-left:16px;padding-right:16px}
+  .pagehead-split::after{background-size:34px 100%,34px 100%}
 }
 </style></head><body>
 {% endraw %}
