@@ -329,11 +329,11 @@ body{background:#100608}
   radial-gradient(58% 30% at 56% 100%,rgba(200,168,102,.16),transparent 72%)}
 /* stage curtains: closed when the page opens, then they part once and rest as
    slim edges. Cloth gathers (scaleX) while its gold hem travels with the edge. */
-.stage-curtain{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;--k:.06;--open:2.7s;--hold:.75s;--ease:cubic-bezier(.66,0,.16,1)}
+.stage-curtain{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;--k:.06;--open:2.7s;--hold:.5s;--ease:cubic-bezier(.66,0,.16,1);--shade:linear-gradient(180deg,rgba(6,2,3,.7) 0,rgba(6,2,3,.24) 10%,rgba(6,2,3,0) 26%,rgba(6,2,3,0) 60%,rgba(13,5,6,.5) 84%,#0d0506 100%);--vl:linear-gradient(90deg,#210810 0.00%,#3a0f18 2.12%,#4e141f 5.88%,#531521 7.29%,#45111c 8.98%,#330c16 10.74%,#130408 13.42%,#210810 14.13%,#3b0f19 15.98%,#4f1420 18.21%,#541522 19.44%,#45111d 20.92%,#330c16 23.49%,#130408 25.83%,#210810 26.45%,#3f101a 28.97%,#571623 31.75%,#5d1725 33.43%,#4a121e 35.44%,#330c16 39.21%,#130408 42.40%,#210810 43.23%,#3d0f19 45.01%,#531521 46.93%,#591623 48.11%,#48121d 49.52%,#330c16 52.21%,#130408 54.45%,#210810 55.04%,#3e101a 57.11%,#541522 59.55%,#5a1624 60.93%,#48121e 62.59%,#330c16 65.52%,#130408 68.14%,#210810 68.83%,#3b0f19 70.68%,#4f1420 72.91%,#541522 74.14%,#45111d 75.62%,#330c16 78.18%,#130408 80.52%,#210810 81.13%,#3c0f19 83.07%,#511421 85.39%,#561523 86.69%,#46111d 88.24%,#330c16 90.97%,#130408 93.43%,#210810 94.07%,#3f101a 97.04%,#571623 100.00%);--vr:linear-gradient(90deg,#571623 0.00%,#3f101a 2.96%,#210810 5.93%,#130408 6.57%,#330c16 9.03%,#46111d 11.76%,#561523 13.31%,#511421 14.61%,#3c0f19 16.93%,#210810 18.87%,#130408 19.48%,#330c16 21.82%,#45111d 24.38%,#541522 25.86%,#4f1420 27.09%,#3b0f19 29.32%,#210810 31.17%,#130408 31.86%,#330c16 34.48%,#48121e 37.41%,#5a1624 39.07%,#541522 40.45%,#3e101a 42.89%,#210810 44.96%,#130408 45.55%,#330c16 47.79%,#48121d 50.48%,#591623 51.89%,#531521 53.07%,#3d0f19 54.99%,#210810 56.77%,#130408 57.60%,#330c16 60.79%,#4a121e 64.56%,#5d1725 66.57%,#571623 68.25%,#3f101a 71.03%,#210810 73.55%,#130408 74.17%,#330c16 76.51%,#45111d 79.08%,#541522 80.56%,#4f1420 81.79%,#3b0f19 84.02%,#210810 85.87%,#130408 86.58%,#330c16 89.26%,#45111c 91.02%,#531521 92.71%,#4e141f 94.12%,#3a0f18 97.88%,#210810 100.00%)}
 .sc-cloth,.sc-hem{position:absolute;top:0;bottom:0;width:calc(50% + 1px);backface-visibility:hidden}
 .sc-cloth{will-change:transform;transform:scaleX(var(--k))}
-.sc-l{left:0;transform-origin:0 50%;background:linear-gradient(180deg,rgba(6,2,3,.7) 0,rgba(6,2,3,.24) 10%,rgba(6,2,3,0) 26%,rgba(6,2,3,0) 60%,rgba(13,5,6,.5) 84%,#0d0506 100%),linear-gradient(90deg,#210810 0.00%,#3a0f18 2.12%,#4e141f 5.88%,#531521 7.29%,#45111c 8.98%,#330c16 10.74%,#130408 13.42%,#210810 14.13%,#3b0f19 15.98%,#4f1420 18.21%,#541522 19.44%,#45111d 20.92%,#330c16 23.49%,#130408 25.83%,#210810 26.45%,#3f101a 28.97%,#571623 31.75%,#5d1725 33.43%,#4a121e 35.44%,#330c16 39.21%,#130408 42.40%,#210810 43.23%,#3d0f19 45.01%,#531521 46.93%,#591623 48.11%,#48121d 49.52%,#330c16 52.21%,#130408 54.45%,#210810 55.04%,#3e101a 57.11%,#541522 59.55%,#5a1624 60.93%,#48121e 62.59%,#330c16 65.52%,#130408 68.14%,#210810 68.83%,#3b0f19 70.68%,#4f1420 72.91%,#541522 74.14%,#45111d 75.62%,#330c16 78.18%,#130408 80.52%,#210810 81.13%,#3c0f19 83.07%,#511421 85.39%,#561523 86.69%,#46111d 88.24%,#330c16 90.97%,#130408 93.43%,#210810 94.07%,#3f101a 97.04%,#571623 100.00%)}
-.sc-r{right:0;transform-origin:100% 50%;background:linear-gradient(180deg,rgba(6,2,3,.7) 0,rgba(6,2,3,.24) 10%,rgba(6,2,3,0) 26%,rgba(6,2,3,0) 60%,rgba(13,5,6,.5) 84%,#0d0506 100%),linear-gradient(90deg,#571623 0.00%,#3f101a 2.96%,#210810 5.93%,#130408 6.57%,#330c16 9.03%,#46111d 11.76%,#561523 13.31%,#511421 14.61%,#3c0f19 16.93%,#210810 18.87%,#130408 19.48%,#330c16 21.82%,#45111d 24.38%,#541522 25.86%,#4f1420 27.09%,#3b0f19 29.32%,#210810 31.17%,#130408 31.86%,#330c16 34.48%,#48121e 37.41%,#5a1624 39.07%,#541522 40.45%,#3e101a 42.89%,#210810 44.96%,#130408 45.55%,#330c16 47.79%,#48121d 50.48%,#591623 51.89%,#531521 53.07%,#3d0f19 54.99%,#210810 56.77%,#130408 57.60%,#330c16 60.79%,#4a121e 64.56%,#5d1725 66.57%,#571623 68.25%,#3f101a 71.03%,#210810 73.55%,#130408 74.17%,#330c16 76.51%,#45111d 79.08%,#541522 80.56%,#4f1420 81.79%,#3b0f19 84.02%,#210810 85.87%,#130408 86.58%,#330c16 89.26%,#45111c 91.02%,#531521 92.71%,#4e141f 94.12%,#3a0f18 97.88%,#210810 100.00%)}
+.sc-l{left:0;transform-origin:0 50%;background:var(--shade),var(--vl)}
+.sc-r{right:0;transform-origin:100% 50%;background:var(--shade),var(--vr)}
 .sc-hl{left:0;transform:translateX(calc(-100% * (1 - var(--k))));background:linear-gradient(270deg,rgba(10,3,4,.42) 0,rgba(10,3,4,.2) 4vw,rgba(10,3,4,0) 9vw)}
 .sc-hr{right:0;transform:translateX(calc(100% * (1 - var(--k))));background:linear-gradient(90deg,rgba(10,3,4,.42) 0,rgba(10,3,4,.2) 4vw,rgba(10,3,4,0) 9vw)}
 .sc-hem::after{content:"";position:absolute;top:0;bottom:0;width:1.5px;background:linear-gradient(180deg,rgba(200,168,102,.25) 0,rgba(226,200,140,.8) 22%,rgba(226,200,140,.8) 60%,rgba(200,168,102,0) 96%)}
@@ -351,8 +351,15 @@ body{background:#100608}
 .sc-hem{animation:sc-hem var(--open) var(--ease) var(--hold) both}
 .sc-light{animation:sc-lights calc(var(--open) * .9) cubic-bezier(.4,0,.2,1) calc(var(--hold) + .5s) both}
 .curtain-wait .stage-curtain i{animation-play-state:paused}
-.curtain-seen .stage-curtain i{animation:none}
-@media (prefers-reduced-motion:reduce){.stage-curtain i{animation:none}}
+/* safety net: if the waiting class were ever left behind, the closed curtain lifts away on its own */
+@keyframes sc-lift{to{opacity:0;visibility:hidden}}
+.curtain-wait .stage-curtain{animation:sc-lift .6s ease 4.5s both}
+/* visitors who ask for less motion get a quiet dissolve in place of the moving cloth */
+@media (prefers-reduced-motion:reduce){
+  .stage-curtain i{animation:none}
+  .curtain-wait .stage-curtain{animation:none}
+  .stage-curtain::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(226,200,140,0) calc(50% - 1px),rgba(226,200,140,.8) calc(50% - 1px),rgba(226,200,140,.8) calc(50% + 1px),rgba(226,200,140,0) calc(50% + 1px)),var(--shade),var(--vl) left / 50% 100% no-repeat,var(--vr) right / 50% 100% no-repeat;animation:sc-lift 1.6s ease .8s both!important}
+}
 .pagehead-split .wrap{position:relative}
 .pagehead-split .ph-photo{position:relative;z-index:1}
 .pagehead-split .ph-grid{grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:0;align-items:end}
@@ -395,7 +402,7 @@ body{background:#100608}
   .pagehead-split .ph-text{padding-left:8px;padding-right:8px}
   .stage-curtain{--k:.085}
 }
-</style><script>try{(function(){var d=document.documentElement,n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},seen=sessionStorage.getItem('cdCurtain');if(seen&&n.type!=='reload'){d.className+=' curtain-seen';return}sessionStorage.setItem('cdCurtain','1');d.className+=' curtain-wait';var go=function(){d.className=d.className.replace(' curtain-wait','')};window.addEventListener('load',go);setTimeout(go,2500)})()}catch(e){}</script></head><body>
+</style><script>(function(){var c=document.documentElement.classList;if(!c)return;c.add('curtain-wait');var go=function(){c.remove('curtain-wait')};window.addEventListener('load',go);setTimeout(go,2000)})()</script></head><body>
 {% endraw %}
 {% include "nav.njk" %}
 {% set pg = pages.performing %}{% set head_extra = "stage-curtain.njk" %}
