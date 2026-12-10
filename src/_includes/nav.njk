@@ -25,6 +25,27 @@
 header.nav.scrolled .brand{transform:scale(.9)}
 @media (max-width:1100px){.brand-mark{height:26px}.brand-tag{font-size:.50rem}}
 @media (max-width:900px){.brand-mark{height:24px}.brand-tag{font-size:.46rem}}
+/* Between the phone menu and a full desktop (a tablet held sideways, a small
+   laptop) the row ran out of room: the links kept their full width and squeezed
+   the name until it touched "About". In that range only, the name holds its
+   size and the links and the mark tighten a little. Phones are untouched. */
+@media (min-width:901px) and (max-width:1180px){
+  .brand{flex:0 0 auto;gap:10px}
+  .brand-mark{height:24px}.brand-tag{font-size:.46rem}
+  .brand-rose{width:29px;height:29px}
+  nav.links{gap:18px}
+  nav.links a{font-size:.7rem;letter-spacing:.12em;white-space:nowrap}
+  .links a.nav-cta{padding:6px 14px}
+}
+@media (min-width:901px) and (max-width:1020px){
+  header.nav,header.nav.scrolled{padding-left:26px;padding-right:26px}
+  .brand{gap:8px}
+  .brand-mark{height:21px}.brand-tag{font-size:.40rem}
+  .brand-rose{width:26px;height:26px}
+  nav.links{gap:14px}
+  nav.links a{font-size:.68rem;letter-spacing:.1em}
+  .links a.nav-cta{padding:5px 11px}
+}
 @media (max-width:420px){.brand-mark{height:20px}.brand-tag{font-size:.40rem;letter-spacing:.34em;text-indent:.34em}}
 /* Crest crowning the slide-in mobile menu; desktop nav is a horizontal row,
    so it is hidden there. Decorative — the brand link already carries her name.
