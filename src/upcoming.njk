@@ -418,7 +418,7 @@ section.updates-past .up-link{display:inline-block;margin-top:14px;padding-top:0
     <div class="ev-detail">
       <h2 id="ev-t">{{ feat.title }}</h2>
       <div class="ev-loc" id="ev-loc"{% if not feat.location %} hidden{% endif %}>{{ feat.location }}</div>
-      <p id="ev-b">{{ feat.body }}</p>
+      <p id="ev-b">{{ feat.body_past if (feat.body_past and not (feat.date | notPast)) else feat.body }}</p>
       <a class="btn btn-gilt" id="ev-a" href="{{ feat.link }}" target="_blank" rel="noopener noreferrer"{% if not feat.link %} hidden{% endif %}>Learn more</a>
       <p class="ev-note" id="ev-note"{% if feat.date | notPast %} hidden{% endif %}>No dates on the calendar just now. New performances are announced here and to the <a href="#mailing">mailing list</a> first.</p>
     </div>
@@ -444,7 +444,7 @@ section.updates-past .up-link{display:inline-block;margin-top:14px;padding-top:0
         <div class="up-when"><span class="up-tag up-{{ u.type }}">{{ "Event" if u.type == "event" else "Announcement" }}</span><time datetime="{{ u.date }}">{{ u.date | prettyDate }}</time></div>
         <h3>{{ u.title }}</h3>
         {%- if u.location %}<div class="up-loc">{{ u.location }}</div>{%- endif %}
-        <p>{{ u.body }}</p>
+        <p{% if u.body_past %} data-now="{{ u.body }}" data-past="{{ u.body_past }}"{% endif %}>{{ u.body_past if (u.body_past and not (u.date | notPast)) else u.body }}</p>
         {%- if u.link %}<a class="up-link" href="{{ u.link }}" target="_blank" rel="noopener noreferrer">Learn more</a>{%- endif %}
       </div>
       {%- if u.image %}{% set dm = u.image | imgDims %}
@@ -465,6 +465,8 @@ section.updates-past .up-link{display:inline-block;margin-top:14px;padding-top:0
   if(!past)return;
   var up=[],ev=[];
   [].slice.call(past.querySelectorAll('.up-item')).forEach(function(el){
+    var tx=el.querySelector('p[data-past]');
+    if(tx)tx.textContent=new Date(el.dataset.date+'T23:59:59')>=now?tx.dataset.now:tx.dataset.past;
     if(el.dataset.type!=='event')return;
     ev.push(el);
     if(new Date(el.dataset.date+'T23:59:59')>=now)up.push(el);

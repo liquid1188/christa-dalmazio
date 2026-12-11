@@ -45,8 +45,12 @@ collections:
         widget: string
         required: false
       - name: body
-        label: Description
+        label: Description (shown until the date has passed)
         widget: text
+      - name: body_past
+        label: Description once the date has passed (optional, in the past tense)
+        widget: text
+        required: false
       - name: link
         label: Link (optional)
         widget: string
