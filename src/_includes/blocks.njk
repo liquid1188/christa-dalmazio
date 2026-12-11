@@ -134,7 +134,7 @@
 </div></section>
 {%- elif b.type == "patrons" %}
 <section class="patron-sec reveal"><div class="wrap">
-  <div class="patron-label">{{ b.label | safe }}</div>
+  <h2 class="patron-label">{{ b.label | safe }}</h2>
   <div class="patrons">
     {%- for p in b.patrons %}
     <div class="patron">

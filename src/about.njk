@@ -304,6 +304,9 @@ nav.links a.active{color:var(--parchment)}
 /* Keep the animated pieces of the biography on their own layers, so that the phone's desktop
    view does not leave a stray hairline at their edges once they have settled. */
 .dc .reveal,.ave{will-change:transform,opacity}
+/* the patrons section has no mark above it now, so its opening line is a real heading */
+.patron-sec .patron-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(1.55rem,2.5vw,1.95rem);line-height:1.2;letter-spacing:.005em;text-transform:none;color:var(--parchment);margin:0}
+.patron-sec .patrons{margin-top:44px}
 </style></head><body>
 {% endraw %}
 {% include "nav.njk" %}
