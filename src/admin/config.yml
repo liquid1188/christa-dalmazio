@@ -2497,7 +2497,7 @@ collections:
               value: strokes
             - label: Knot
               value: knot
-            - label: Laurel
+            - label: Laurel wreath
               value: laurel
         - name: cta_label
           label: Button text (optional)

@@ -1,8 +1,8 @@
 {
   "head": {
-    "kick": "Weddings & Private Events",
-    "title": "Music for the occasion.",
-    "intro": "Christa provides live music for weddings, funerals, and private celebrations, as a soprano, harpist, or organist, alone or with a small ensemble.",
+    "kick": "Live Music",
+    "title": "Weddings, funerals and private events.",
+    "intro": "As a soprano, harpist, or organist, alone or with a small ensemble.",
     "photo": "/assets/img/g-string-trio.jpg",
     "photo_alt": "Christa performing with her string trio at a private event",
     "photo_caption": "String trio · private event"
@@ -20,7 +20,7 @@
       "image_side": "left",
       "offers": [
         {
-          "heading": "Ceremonies",
+          "heading": "Weddings",
           "text": "Prelude, processional, the sacred moments of a Catholic or Christian wedding, and the recessional, for voice, harp, or organ.",
           "ornament": "knot"
         },
