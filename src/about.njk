@@ -297,6 +297,13 @@ nav.links a.active{color:var(--parchment)}
 .dc .bodytext p:first-child::before{content:"";float:left;width:5.6em;height:5.6em;margin:.4em .9em .1em 0;background:url(/assets/img/initial-c.svg) center / contain no-repeat}
 .dc .bodytext p:first-child::first-letter{font-size:0;color:transparent}
 @media(max-width:900px){.dc .bodytext p:first-child::before{width:4.7em;height:4.7em}}
+/* The quote card's cream starts 2px inside the biography's cream. Where the page is scaled
+   (the desktop version on a phone) the two backgrounds did not quite meet, and the dark page
+   behind showed through as a hairline right above the card. */
+.qc-sec{margin-top:-2px;padding-top:10px!important}
+/* Keep the animated pieces of the biography on their own layers, so that the phone's desktop
+   view does not leave a stray hairline at their edges once they have settled. */
+.dc .reveal,.ave{will-change:transform,opacity}
 </style></head><body>
 {% endraw %}
 {% include "nav.njk" %}
