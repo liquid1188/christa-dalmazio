@@ -21,15 +21,18 @@
       "offers": [
         {
           "heading": "Ceremonies",
-          "text": "Prelude, processional, the sacred moments of a Catholic or Christian wedding, and the recessional, for voice, harp, or organ."
+          "text": "Prelude, processional, the sacred moments of a Catholic or Christian wedding, and the recessional, for voice, harp, or organ.",
+          "ornament": "knot"
         },
         {
           "heading": "Receptions & events",
-          "text": "Cocktail hours, dinners, anniversaries, and private gatherings, solo or with ensemble."
+          "text": "Cocktail hours, dinners, anniversaries, and private gatherings, solo or with ensemble.",
+          "ornament": "strokes"
         },
         {
           "heading": "Funerals & memorials",
-          "text": "Cantor and instrumental music for funeral Masses and memorial services, with care and discretion."
+          "text": "Cantor and instrumental music for funeral Masses and memorial services, with care and discretion.",
+          "ornament": "laurel"
         }
       ],
       "cta_label": "Inquire about your date",

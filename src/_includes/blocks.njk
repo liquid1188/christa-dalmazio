@@ -58,7 +58,7 @@
       {%- if b.offers and b.offers.length %}
       <div class="offer" style="grid-template-columns:1fr;margin-top:30px">
         {%- for o in b.offers %}
-        <div class="o"><h4>{{ o.heading | safe }}</h4><p>{{ o.text | safe }}</p></div>
+        <div class="o{% if o.ornament %} orn-{{ o.ornament }}{% endif %}"><h4>{{ o.heading | safe }}</h4><p>{{ o.text | safe }}</p></div>
         {%- endfor %}
       </div>
       {%- endif %}

@@ -2488,6 +2488,17 @@ collections:
           - name: text
             label: Text
             widget: text
+          - name: ornament
+            label: Flourish under the heading
+            widget: select
+            required: false
+            options:
+            - label: Pen strokes with a diamond
+              value: strokes
+            - label: Knot
+              value: knot
+            - label: Laurel
+              value: laurel
         - name: cta_label
           label: Button text (optional)
           widget: string
