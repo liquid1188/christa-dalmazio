@@ -45,10 +45,11 @@
   </div>
 </div></section>
 {%- elif b.type == "text_photo" %}
+{%- set tpd = b.image | imgDims %}
 <section class="paper sec{% if b.initial %} dc{% endif %}"><div class="wrap">
   <div class="two">
     {%- if b.image_side == "left" %}
-    <figure class="portrait-card reveal" style="margin:0"><img src="{{ b.image | replace("XNONEX", "XNONEX") }}" alt="{{ b.alt }}"  loading="lazy" /></figure>
+    <figure class="portrait-card reveal" style="margin:0"><img src="{{ b.image | replace("XNONEX", "XNONEX") }}" alt="{{ b.alt }}"{% if tpd %} width="{{ tpd.w }}" height="{{ tpd.h }}"{% endif %} loading="lazy" /></figure>
     {%- endif %}
     <div class="bodytext reveal">
       {%- for p in b.paragraphs %}
@@ -66,7 +67,7 @@
       {%- endif %}
     </div>
     {%- if b.image_side != "left" %}
-    <figure class="portrait-card reveal" style="margin:0"><img src="{{ b.image | replace("XNONEX", "XNONEX") }}" alt="{{ b.alt }}"  loading="lazy" /></figure>
+    <figure class="portrait-card reveal" style="margin:0"><img src="{{ b.image | replace("XNONEX", "XNONEX") }}" alt="{{ b.alt }}"{% if tpd %} width="{{ tpd.w }}" height="{{ tpd.h }}"{% endif %} loading="lazy" /></figure>
     {%- endif %}
   </div>
   {%- if b.staff %}{% include "ave-divider.njk" %}{% endif %}
