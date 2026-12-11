@@ -51,6 +51,14 @@ collections:
         label: Link (optional)
         widget: string
         required: false
+      - name: image
+        label: Photo from the event (optional)
+        widget: image
+        required: false
+      - name: image_alt
+        label: Short description of the photo (accessibility)
+        widget: string
+        required: false
 - name: endorsements
   label: Endorsements
   icon: format_quote

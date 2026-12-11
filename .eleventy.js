@@ -25,6 +25,15 @@ module.exports = function (eleventyConfig) {
     return dt.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   });
 
+  // Events page: weekday name, the clock time written at the end of a location line,
+  // and whether a date is still ahead on the day the site is built
+  eleventyConfig.addFilter("weekday", (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "long" }));
+  eleventyConfig.addFilter("eventTime", (loc) => {
+    const m = String(loc || "").match(/(\d{1,2}:\d{2})\s*([ap])\.?m\.?/i);
+    return m ? m[1] + " " + m[2].toUpperCase() + "M" : "";
+  });
+  eleventyConfig.addFilter("notPast", (d) => new Date(d + "T23:59:59") >= new Date());
+
   // Image dimensions at build time (JPEG/PNG header read, no dependencies).
   // Gives every gallery <img> width/height attributes so the masonry columns
   // are laid out before the photos load — no reflow scramble.

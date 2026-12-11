@@ -320,64 +320,183 @@ nav.links a.active{color:var(--parchment)}
 .cap-inline{position:absolute;right:0;bottom:0;padding:12px 16px;z-index:2;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:var(--parchment)}
 @media (min-width:900px){.pagehead-split{padding:150px 0 64px}.ph-grid{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}}
 @media (max-width:899px){.ph-photo{margin-top:34px;outline-offset:8px}}
+/* ---- Events: the next date set on a hymn board, and the season as a dated list ---- */
+.ev-head{padding:150px 0 76px}
+.ev-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-areas:"intro board" "detail board";column-gap:92px;grid-template-rows:auto 1fr}
+.ev-intro{grid-area:intro;align-self:end}
+.ev-board{grid-area:board;align-self:center}
+.ev-board svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 34px 44px rgba(0,0,0,.5))}
+.ev-detail{grid-area:detail;margin-top:34px;padding-top:32px;border-top:1px solid var(--rule-d);max-width:580px}
+.ev-detail h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(1.7rem,2.5vw,2.2rem);line-height:1.18;color:var(--parchment);text-wrap:balance}
+.ev-loc{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);margin-top:13px;line-height:1.7;text-wrap:balance}
+.pagehead .ev-detail p{margin-top:15px;font-size:1.04rem;max-width:52ch}
+.ev-detail .btn{display:inline-block;margin-top:28px}
+.pagehead .ev-detail .ev-note{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.22rem;color:var(--muted-2);margin-top:26px}
+.ev-note a{color:var(--gilt-soft);border-bottom:1px solid rgba(200,168,102,.4)}
+.ev-head [hidden],.updates[hidden],.updates-past [hidden]{display:none!important}
+.hb-panel{fill:url(#hbg);stroke:#c8a866;stroke-width:1.2}
+.hb-inner{fill:none;stroke:#c8a866;stroke-width:.7;opacity:.38}
+.hb-wk{font-family:'Mulish',sans-serif;font-weight:600;font-size:9.5px;letter-spacing:3.6px;fill:#c8a866;text-anchor:middle;text-transform:uppercase}
+.hb-card rect{fill:#f1e9d8}
+.hb-card text{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:46px;fill:#2a141a;text-anchor:middle;font-variant-numeric:lining-nums}
+.hb-big text{font-size:122px}
+.hb-rails rect{fill:#2d1a20}
+.hb-rails path{fill:none;stroke:#c8a866;stroke-width:.7;opacity:.5}
+.hb-time{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:27px;fill:#f3ede1;text-anchor:middle;font-variant-numeric:lining-nums}
+.hb-yr{font-family:'Mulish',sans-serif;font-weight:600;font-size:9px;letter-spacing:3.4px;fill:#b3929b;text-anchor:middle}
+.reveal.in .hb-card{animation:hb-in .62s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.3s + var(--i) * .1s)}
+@keyframes hb-in{from{opacity:0;transform:translateX(30px)}}
+section.updates .up-h,section.updates .up-list,section.updates-past .up-h,section.updates-past .up-list{max-width:1000px;margin-left:auto;margin-right:auto}
+section.updates .up-list,section.updates-past .up-list{display:block}
+section.updates .up-item,section.updates-past .up-item{display:grid;grid-template-columns:76px minmax(0,1fr) 250px;column-gap:40px;row-gap:0;align-items:start;padding:36px 0;border-top:1px solid rgba(154,120,54,.3)}
+section.updates .up-item{border-top-color:var(--rule-d)}
+section.updates .up-item:first-child,section.updates-past .up-item:first-child{border-top:0;padding-top:20px}
+.up-date{position:relative;display:flex;flex-direction:column;align-items:center;width:76px;margin-top:6px;padding:10px 0 9px;background:var(--ink-2);color:var(--parchment)}
+.up-date::before,.up-date::after{content:"";position:absolute;left:-7px;right:-7px;height:1px;background:var(--gilt-deep);opacity:.75}
+.up-date::before{top:-5px}.up-date::after{bottom:-5px}
+.up-m{font-weight:600;font-size:.6rem;letter-spacing:.26em;padding-left:.26em;color:var(--gilt-soft)}
+.up-d{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.5rem;line-height:1;margin-top:3px;font-variant-numeric:lining-nums}
+.up-y{font-size:.6rem;letter-spacing:.2em;padding-left:.2em;color:var(--muted-2);margin-top:4px}
+section.updates .up-date{background:var(--paper);color:var(--paper-ink)}
+section.updates .up-m{color:var(--gilt-deep)}section.updates .up-y{color:var(--paper-muted)}
+section.updates .up-date::before,section.updates .up-date::after{background:var(--gilt)}
+section.updates .up-when,section.updates-past .up-when{display:block;margin-bottom:9px}
+.up-when time{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section.updates-past .up-body{display:block;max-width:60ch}
+section.updates .up-loc,section.updates-past .up-loc{text-wrap:balance}
+section.updates-past .up-body h3{font-size:1.5rem}
+section.updates-past .up-body p{font-size:1rem;margin-top:11px}
+section.updates-past .up-link{display:inline-block;margin-top:14px;padding-top:0}
+.up-ph{margin:6px 0 0;grid-column:3}
+.up-ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 28%;border:1px solid var(--rule-l)}
+@media(max-width:1000px){
+  .ev-grid{grid-template-columns:minmax(0,1fr) 270px;column-gap:54px}
+  section.updates .up-item,section.updates-past .up-item{grid-template-columns:76px minmax(0,1fr) 200px;column-gap:30px}
+}
+@media(max-width:760px){
+  .ev-head{padding:126px 0 60px}
+  .ev-grid{grid-template-columns:1fr;grid-template-areas:"intro" "board" "detail"}
+  .ev-board{width:min(74%,290px);justify-self:center;margin:38px 0 4px}
+  .ev-detail{margin-top:36px}
+  section.updates .up-item,section.updates-past .up-item{grid-template-columns:62px minmax(0,1fr);column-gap:22px;padding:30px 0}
+  .up-date{width:62px}.up-d{font-size:2.1rem}
+  .up-ph{grid-column:1/-1;margin-top:22px}
+}
 </style>
 </head><body>
 {% include "nav.njk" %}
-<section class="pagehead pagehead-split"><div class="wrap reveal">
-  <div class="ph-grid">
-    <div class="ph-text">
-      <div class="kick">Events &amp; News</div><h1>What&rsquo;s next.</h1>
-      <p>The next time you can hear her. New dates and new work, posted as the season unfolds.</p>
+{%- set mons = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"] %}
+{%- set feat = (updates.items | groupby("type")).event | sort(true, false, "date") | first %}
+<section class="pagehead ev-head"><div class="wrap reveal">
+  <div class="ev-grid">
+    <div class="ev-intro">
+      <div class="kick">Events &amp; News</div>
+      <h1 id="ev-h1">{% if feat and (feat.date | notPast) %}What&rsquo;s next.{% else %}Most recently.{% endif %}</h1>
     </div>
-    <div class="ph-photo band band-wide">
-      <img width="1206" height="759" src="/assets/img/gal-concert-group-cropped.jpg" alt="Christa Dalmazio with Higher Word Orchestra musicians at St. Anthony of Padua Church" />
-      <div class="cap-inline">With the Higher Word Orchestra · St. Anthony of Padua</div>
+    {%- if feat %}
+    {%- set ftime = feat.location | eventTime %}
+    {%- set fday = (feat.date.slice(8,10) | int) ~ "" %}
+    {%- set fmon = mons[(feat.date.slice(5,7) | int) - 1] %}
+    {%- set fyr = feat.date.slice(0,4) %}
+    {%- set fx0 = (300 - (fday.length * 82 + (fday.length - 1) * 10)) / 2 %}
+    <div class="ev-board" id="ev-board" role="img" aria-label="{{ feat.date | weekday }}, {{ feat.date | prettyDate }}{% if ftime %}, {{ ftime }}{% endif %}">
+      <svg viewBox="0 0 300 430" focusable="false" aria-hidden="true">
+        <defs><linearGradient id="hbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b181e"/><stop offset="1" stop-color="#1b0f13"/></linearGradient></defs>
+        <path class="hb-panel" d="M24 418V130A190 190 0 0 1 150 20A190 190 0 0 1 276 130V418Z"/>
+        <path class="hb-inner" d="M32 410V131A182 182 0 0 1 150 31A182 182 0 0 1 268 131V410Z"/>
+        <image href="/assets/img/rose-mark.svg" x="127" y="56" width="46" height="46"/>
+        <text class="hb-wk" id="hb-wk" x="151.8" y="126">{{ feat.date | weekday }}</text>
+        <g id="hb-cards">
+          {%- for i in range(0, 3) %}<g class="hb-card" style="--i:{{ i }}"><rect x="{{ 67 + i * 58 }}" y="144" width="50" height="62" rx="1.5"/><text x="{{ 92 + i * 58 }}" y="191">{{ fmon[i] }}</text></g>{% endfor %}
+          {%- for i in range(0, fday.length) %}<g class="hb-card hb-big" style="--i:{{ 3 + i }}"><rect x="{{ fx0 + i * 92 }}" y="212" width="82" height="122" rx="2"/><text x="{{ fx0 + i * 92 + 41 }}" y="312">{{ fday[i] }}</text></g>{% endfor %}
+        </g>
+        <g class="hb-rails"><rect x="44" y="137" width="212" height="9"/><rect x="44" y="203" width="212" height="11"/><rect x="44" y="331" width="212" height="9"/><path d="M44 137.5H256M44 203.5H256M44 331.5H256"/></g>
+        <text class="hb-time" id="hb-time" x="150" y="375">{{ ftime or fyr }}</text>
+        <text class="hb-yr" id="hb-yr" x="151.7" y="398">{% if ftime %}{{ fyr }}{% endif %}</text>
+      </svg>
     </div>
+    <div class="ev-detail">
+      <h2 id="ev-t">{{ feat.title }}</h2>
+      <div class="ev-loc" id="ev-loc"{% if not feat.location %} hidden{% endif %}>{{ feat.location }}</div>
+      <p id="ev-b">{{ feat.body }}</p>
+      <a class="btn btn-gilt" id="ev-a" href="{{ feat.link }}" target="_blank" rel="noopener noreferrer"{% if not feat.link %} hidden{% endif %}>Learn more</a>
+      <p class="ev-note" id="ev-note"{% if feat.date | notPast %} hidden{% endif %}>No dates on the calendar just now. New performances are announced here and to the <a href="#mailing">mailing list</a> first.</p>
+    </div>
+    {%- else %}
+    <div class="ev-detail"><p class="ev-note">No dates on the calendar just now. New performances are announced here and to the <a href="#mailing">mailing list</a> first.</p></div>
+    {%- endif %}
   </div>
 </div></section>
-</div>
-</div>
-<section class="updates"><div class="wrap">
-  <div class="up-group" id="up-next" hidden>
-    <div class="up-h">Coming up</div>
+<section class="updates" id="up-next-sec" hidden><div class="wrap">
+  <div class="up-group" id="up-next">
+    <div class="up-h">Also coming up</div>
     <div class="up-list" id="up-next-list"></div>
   </div>
-  <p class="up-empty" id="up-none" hidden>No dates on the calendar just now. New performances are announced here and to the <a href="#mailing">mailing list</a> first.</p>
 </div></section>
 <section class="updates-past paper" id="up-past-sec"><div class="wrap">
   <div class="up-group" id="up-past">
-    <div class="up-h" id="up-past-h" hidden>Recently</div>
+    <div class="up-h" id="up-past-h">Recently</div>
     <div class="up-list reveal" id="up-past-list">
-  {%- if updates.items | length %}
   {%- for u in updates.items | sort(true, false, "date") %}
-    <article class="up-item" data-date="{{ u.date }}" data-type="{{ u.type }}">
-      <div class="up-when"><span class="up-tag up-{{ u.type }}">{{ "Event" if u.type == "event" else "Announcement" }}</span><time>{{ u.date | prettyDate }}</time></div>
+    <article class="up-item" data-date="{{ u.date }}" data-type="{{ u.type }}" data-time="{{ u.location | eventTime }}">
+      <div class="up-date" aria-hidden="true"><span class="up-m">{{ mons[(u.date.slice(5,7) | int) - 1] }}</span><span class="up-d">{{ u.date.slice(8,10) | int }}</span><span class="up-y">{{ u.date.slice(0,4) }}</span></div>
       <div class="up-body">
+        <div class="up-when"><span class="up-tag up-{{ u.type }}">{{ "Event" if u.type == "event" else "Announcement" }}</span><time datetime="{{ u.date }}">{{ u.date | prettyDate }}</time></div>
         <h3>{{ u.title }}</h3>
         {%- if u.location %}<div class="up-loc">{{ u.location }}</div>{%- endif %}
         <p>{{ u.body }}</p>
         {%- if u.link %}<a class="up-link" href="{{ u.link }}" target="_blank" rel="noopener noreferrer">Learn more</a>{%- endif %}
       </div>
+      {%- if u.image %}{% set dm = u.image | imgDims %}
+      <figure class="up-ph"><img src="{{ u.image }}" alt="{{ u.image_alt }}"{% if dm %} width="{{ dm.w }}" height="{{ dm.h }}"{% endif %} loading="lazy" /></figure>
+      {%- endif %}
     </article>
   {%- endfor %}
-  {%- else %}
-    <p class="up-empty">New performances and announcements will appear here soon.</p>
-  {%- endif %}
     </div>
   </div>
 </div></section>
-<script>
+{% raw %}<script>
 (function(){
-  var t=new Date();t.setHours(0,0,0,0);
+  var M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],
+      MF=['January','February','March','April','May','June','July','August','September','October','November','December'],
+      W=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var now=new Date();now.setHours(0,0,0,0);
   var past=document.getElementById('up-past-list'),next=document.getElementById('up-next-list');
-  var items=[].slice.call(past.querySelectorAll('.up-item')),up=[];
-  items.forEach(function(el){var d=new Date(el.dataset.date+'T23:59:59');if(el.dataset.type==='event'&&d>=t){up.push(el);}});
-  up.sort(function(a,b){return a.dataset.date<b.dataset.date?-1:1}).forEach(function(el){next.appendChild(el)});
-  if(up.length){document.getElementById('up-next').hidden=false;}else{document.getElementById('up-none').hidden=false;}
-  document.getElementById('up-past-h').hidden=!past.querySelector('.up-item');
-  if(!past.querySelector('.up-item'))document.getElementById('up-past-sec').hidden=true;
+  if(!past)return;
+  var up=[],ev=[];
+  [].slice.call(past.querySelectorAll('.up-item')).forEach(function(el){
+    if(el.dataset.type!=='event')return;
+    ev.push(el);
+    if(new Date(el.dataset.date+'T23:59:59')>=now)up.push(el);
+  });
+  function asc(a,b){return a.dataset.date<b.dataset.date?-1:1}
+  up.sort(asc);ev.sort(asc);
+  var isNext=up.length>0,feat=isNext?up.shift():ev[ev.length-1];
+  function id(s){return document.getElementById(s)}
+  if(feat&&id('ev-board')){
+    var p=feat.dataset.date.split('-'),y=+p[0],m=+p[1]-1,d=+p[2],wd=W[new Date(y,m,d).getDay()],tm=feat.dataset.time||'';
+    var txt=function(s){var e=feat.querySelector(s);return e?e.textContent:''};
+    id('ev-h1').textContent=isNext?'What’s next.':'Most recently.';
+    id('ev-t').textContent=txt('h3');
+    id('ev-loc').textContent=txt('.up-loc');id('ev-loc').hidden=!txt('.up-loc');
+    id('ev-b').textContent=txt('.up-body p');
+    var a=feat.querySelector('.up-link');id('ev-a').hidden=!a;if(a)id('ev-a').href=a.href;
+    id('ev-note').hidden=isNext;
+    var s='',mon=M[m],ds=String(d),n=ds.length,x0=(300-(n*82+(n-1)*10))/2,i;
+    for(i=0;i<3;i++)s+='<g class="hb-card" style="--i:'+i+'"><rect x="'+(67+i*58)+'" y="144" width="50" height="62" rx="1.5"/><text x="'+(92+i*58)+'" y="191">'+mon.charAt(i)+'</text></g>';
+    for(i=0;i<n;i++)s+='<g class="hb-card hb-big" style="--i:'+(3+i)+'"><rect x="'+(x0+i*92)+'" y="212" width="82" height="122" rx="2"/><text x="'+(x0+i*92+41)+'" y="312">'+ds.charAt(i)+'</text></g>';
+    id('hb-cards').innerHTML=s;
+    id('hb-wk').textContent=wd;
+    id('hb-time').textContent=tm||y;
+    id('hb-yr').textContent=tm?y:'';
+    id('ev-board').setAttribute('aria-label',wd+', '+MF[m]+' '+d+', '+y+(tm?', '+tm:''));
+    feat.parentNode.removeChild(feat);
+  }
+  up.forEach(function(el){next.appendChild(el)});
+  id('up-next-sec').hidden=!up.length;
+  if(!past.querySelector('.up-item:not([hidden])'))id('up-past-sec').hidden=true;
 })();
-</script>
+</script>{% endraw %}
 <section class="mailing" id="mailing"><div class="wrap"><div class="ml-inner reveal">
   <div class="ml-text"><h3>Join the mailing list.</h3><p>Performance updates and news. You can also <a class="ml-ig" href="https://www.instagram.com/christadalmazio_musicista/" target="_blank" rel="noopener noreferrer">follow along on Instagram</a>.</p></div>
   <form class="ml-form" id="mlForm"><input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
